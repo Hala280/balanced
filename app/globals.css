@@ -1,0 +1,200 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   BALANCED / design tokens
+   Palette: light warm neutrals end to end. Parchment and linen surfaces,
+   warm charcoal ink, a taupe accent. Nothing on the page is chromatic and
+   nothing is near-black, so the garments carry every bit of the colour.
+
+   The whole palette is a single light scheme: there is no dark variant, and
+   `color-scheme: light` below locks that in for visitors whose OS is dark.
+
+   Every text pairing here clears WCAG AA (4.5:1). The tightest is --ink-3
+   on --surface-sunk at 4.61:1, so lighten these values with care.
+   ========================================================================== */
+
+:root {
+  /* Surfaces */
+  --paper: #f4f2ed;
+  --paper-2: #ebe8e1;
+  --surface: #fbfaf7;
+  --surface-sunk: #edeae3;
+
+  /* Lines */
+  --line: #dfdbd2;
+  --line-strong: #c6c1b5;
+
+  /* Text. Warm charcoal rather than near-black, so the page reads light. */
+  --ink: #3a3733;
+  --ink-2: #63605a;
+  --ink-3: #6c6861;
+
+  /* Accent: taupe. Neutral, so it sits in the same family as the surfaces. */
+  --accent: #726859;
+  --accent-hover: #5c5347;
+  --accent-soft: #f0ece4;
+  --accent-line: #d5cdbe;
+  --on-accent: #ffffff;
+
+  /* Radii. One rule, applied everywhere:
+     interactive controls are pills, media and cards are 20px,
+     bezel wrappers are 26px, small inner chips are 14px, fields are 12px. */
+  --r-bezel: 26px;
+  --r-surface: 20px;
+  --r-inner: 14px;
+  --r-field: 12px;
+
+  /* Shadows, tinted to the ink hue. Never pure black. */
+  --shadow-soft: 0 1px 2px rgb(58 55 51 / 0.04), 0 12px 32px -14px rgb(58 55 51 / 0.12);
+  --shadow-lift: 0 2px 6px rgb(58 55 51 / 0.05), 0 28px 60px -24px rgb(58 55 51 / 0.2);
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
+
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-surface: var(--surface);
+  --color-surface-sunk: var(--surface-sunk);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-line: var(--accent-line);
+  --color-on-accent: var(--on-accent);
+
+  --radius-bezel: var(--r-bezel);
+  --radius-surface: var(--r-surface);
+  --radius-inner: var(--r-inner);
+  --radius-field: var(--r-field);
+
+  --font-display: var(--font-familjen), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-expo: var(--ease-out-expo);
+  --ease-spring: var(--ease-spring);
+}
+
+/* ========================================================================== */
+
+* {
+  border-color: var(--line);
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Numeric alignment for prices, stock counts and size tables. */
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Film grain. Fixed and non-interactive so it never repaints on scroll. */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Horizontal rails: hide the scrollbar, keep the scrolling. */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Skeleton shimmer for grid loading states. */
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface-sunk);
+}
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.5), transparent);
+  animation: shimmer 1.8s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .skeleton::after {
+    display: none;
+  }
+}
+
+/* ============================== touch devices ============================= */
+
+/* iOS Safari zooms the whole viewport when it focuses a field whose text is
+   under 16px, and it does not zoom back out. The designed sizes are 13 to 14px,
+   so lift them on coarse pointers only and leave the pointer devices alone.
+   The :not() pairs are there to win against Tailwind's text-[14px] class. */
+@media (pointer: coarse) {
+  input:not([type="checkbox"]):not([type="radio"]),
+  select:not([hidden]):not([disabled]),
+  textarea:not([hidden]):not([disabled]) {
+    font-size: 16px;
+  }
+}
+
+/* Nothing on the page may push the viewport sideways on a phone. Rails and
+   wide tables scroll inside their own overflow container instead. */
+html,
+body {
+  overflow-x: clip;
+}
+
+/* Momentum scrolling inside the horizontal rails, and a stop at each card
+   rather than a slide past three of them. */
+.no-scrollbar {
+  -webkit-overflow-scrolling: touch;
+}
