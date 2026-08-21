@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { ArrowRight, Check } from "@phosphor-icons/react";
 import { cx } from "@/lib/format";
-import { btn, btnIcon } from "@/lib/ui";
+import { btn, btnIcon, field } from "@/lib/ui";
 
 type Status = "idle" | "sending" | "done" | "error";
 
@@ -68,9 +68,9 @@ export function NewsletterForm() {
           aria-invalid={status === "error"}
           placeholder="you@example.com"
           className={cx(
-            "h-11 min-w-0 flex-1 rounded-field bg-[var(--surface)] px-4 text-[14px] text-[var(--ink)]",
-            "ring-1 transition-shadow duration-300 placeholder:text-[var(--ink-3)]",
-            status === "error" ? "ring-[var(--accent)]" : "ring-[var(--line-strong)]",
+            field,
+            "h-11 min-w-0 flex-1 px-4 text-[14px]",
+            status === "error" ? "ring-[var(--highlight)]" : "ring-[var(--line-strong)]",
           )}
         />
         <button
@@ -86,7 +86,7 @@ export function NewsletterForm() {
       </div>
 
       {status === "error" && (
-        <p role="alert" className="mt-2 text-[12.5px] text-[var(--accent)]">
+        <p role="alert" className="mt-2 text-[12.5px] text-[var(--highlight)]">
           {message}
         </p>
       )}

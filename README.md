@@ -93,7 +93,7 @@ The product catalogue is fully shot, and so is every editorial slot on the home
 page except the two bento cells. Anywhere a photograph is missing the site
 renders a lit colour plate instead, so nothing looks broken while you shoot.
 Only the unshot slots carry `data-placeholder`, so the three below are what you
-find in devtools — `editorial-photo` for an editorial slot, `product-photo` for
+find in devtools - `editorial-photo` for an editorial slot, `product-photo` for
 a colourway without images.
 
 **Filled.** Editorial slots take a `src` on `<Plate>`; the shot is named next to

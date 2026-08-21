@@ -49,7 +49,7 @@ export function CartDrawer() {
             animate={{ x: 0 }}
             exit={reduce ? undefined : { x: "100%" }}
             transition={{ duration: 0.55, ease: [0.32, 0.72, 0, 1] }}
-            className="absolute right-0 top-0 flex h-full w-full max-w-[440px] flex-col bg-[var(--paper)] shadow-[var(--shadow-lift)] outline-none"
+            className="absolute right-0 top-0 flex h-full w-full max-w-[440px] flex-col bg-[var(--paper)] shadow-[var(--elev-4)] outline-none"
           >
             <div className="flex items-center justify-between border-b border-[var(--line)] px-6 py-5">
               <h2 className="font-[family-name:var(--font-display)] text-[20px] tracking-[-0.02em]">
@@ -66,7 +66,7 @@ export function CartDrawer() {
 
             {lines.length === 0 ? (
               <div className="flex flex-1 flex-col items-center justify-center gap-5 px-10 text-center">
-                <div className="h-24 w-20 rounded-surface bg-[var(--surface-sunk)] ring-1 ring-[var(--line)]" />
+                <div className="h-24 w-20 rounded-surface bg-[var(--surface-sunk)] ring-1 ring-[var(--line)] shadow-[var(--well)]" />
                 <div>
                   <p className="font-[family-name:var(--font-display)] text-[19px] tracking-[-0.02em]">
                     Nothing in here yet
@@ -90,7 +90,7 @@ export function CartDrawer() {
                   {lines.map((l) => (
                     <li key={l.key} className="flex gap-4 py-5">
                       <div
-                        className="h-24 w-20 shrink-0 rounded-inner ring-1 ring-[var(--line)]"
+                        className="h-24 w-20 shrink-0 rounded-inner ring-1 ring-[var(--line)] shadow-[var(--elev-1),var(--sheen-soft)]"
                         style={{ background: l.hex }}
                       />
                       <div className="flex min-w-0 flex-1 flex-col">
@@ -109,7 +109,7 @@ export function CartDrawer() {
                         </p>
 
                         <div className="mt-auto flex items-center justify-between pt-3">
-                          <div className="flex items-center gap-1 rounded-full ring-1 ring-[var(--line)]">
+                          <div className="flex items-center gap-1 rounded-full bg-[color:var(--surface)] bg-[image:var(--face-quiet)] ring-1 ring-[var(--line)] shadow-[var(--elev-1)]">
                             <button
                               type="button"
                               aria-label="Reduce quantity"
@@ -138,7 +138,7 @@ export function CartDrawer() {
                           </button>
                         </div>
                         {l.qty >= l.max && (
-                          <p className="mt-2 text-[12px] text-[var(--accent)]">
+                          <p className="mt-2 text-[12px] text-[var(--highlight)]">
                             That is all we have in this size.
                           </p>
                         )}
@@ -155,9 +155,16 @@ export function CartDrawer() {
                     </span>
                   </div>
                   <p className="mt-2 text-[13px] text-[var(--ink-3)]">
-                    {remaining > 0
-                      ? `${price(remaining)} away from free delivery.`
-                      : "Delivery is on us. Duties and taxes included."}
+                    {remaining > 0 ? (
+                      <>
+                        <span className="tnum font-medium text-[var(--highlight)]">
+                          {price(remaining)}
+                        </span>{" "}
+                        away from free delivery.
+                      </>
+                    ) : (
+                      "Delivery is on us. Duties and taxes included."
+                    )}
                   </p>
                   <button type="button" className={cx(btn.base, btn.primary, btn.lg, "mt-4 w-full pr-2")}>
                     Checkout

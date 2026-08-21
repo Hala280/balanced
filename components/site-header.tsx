@@ -109,7 +109,7 @@ export function SiteHeader() {
             className={cx(
               "flex h-16 items-center justify-between gap-4 rounded-full px-3 pl-5 sm:gap-6 sm:pl-6",
               "bg-[var(--surface)]/78 backdrop-blur-xl",
-              "ring-1 ring-[var(--line)] shadow-[var(--shadow-soft)]",
+              "ring-1 ring-[var(--line)] shadow-[var(--elev-2),var(--sheen)]",
             )}
           >
             <Link
@@ -148,7 +148,7 @@ export function SiteHeader() {
                 type="button"
                 onClick={open}
                 aria-label={`Open bag, ${count} ${count === 1 ? "item" : "items"}`}
-                className="flex h-11 items-center gap-2 rounded-full bg-[var(--paper-2)] px-4 text-[var(--ink)] ring-1 ring-[var(--line)] transition-all duration-300 hover:ring-[var(--line-strong)]"
+                className="press flex h-11 items-center gap-2 rounded-full bg-[color:var(--paper-2)] bg-[image:var(--face-quiet)] px-4 text-[var(--ink)] ring-1 ring-[var(--line)] shadow-[var(--sheen-soft)] hover:ring-[var(--line-strong)] [--rest-shadow:var(--elev-1)] [--lift-shadow:var(--elev-2)]"
               >
                 <Handbag size={19} weight="light" />
                 <span className="tnum text-[13px]">{count}</span>
@@ -191,7 +191,7 @@ export function SiteHeader() {
               transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
               className={cx(shell, "hidden pt-2 md:block")}
             >
-              <div className="rounded-bezel bg-[var(--surface)]/92 p-2 shadow-[var(--shadow-lift)] ring-1 ring-[var(--line)] backdrop-blur-xl">
+              <div className="rounded-bezel bg-[var(--surface)]/92 p-2 shadow-[var(--elev-4),var(--sheen)] ring-1 ring-[var(--line)] backdrop-blur-xl">
                 {/* The shopping menus are three even cards. The reference
                     menus have four and five entries, so they flow instead of
                     forcing an awkward last row. */}
@@ -270,7 +270,7 @@ export function SiteHeader() {
                         <li key={c.slug}>
                           <Link
                             href={`/${g.slug}/${c.slug}`}
-                            className="inline-flex h-11 items-center rounded-full bg-[var(--surface)] px-4 text-[14px] text-[var(--ink-2)] ring-1 ring-[var(--line)]"
+                            className="press inline-flex h-11 items-center rounded-full bg-[color:var(--surface)] bg-[image:var(--face-quiet)] px-4 text-[14px] text-[var(--ink-2)] ring-1 ring-[var(--line)] [--rest-shadow:var(--elev-1)] [--lift-shadow:var(--elev-2)]"
                           >
                             {c.label}
                           </Link>

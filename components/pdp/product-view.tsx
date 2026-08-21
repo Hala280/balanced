@@ -22,6 +22,7 @@ export function ProductView({ product, chart }: { product: Product; chart: Chart
   );
   const [size, setSize] = useState<SizeCode | null>(null);
   const [status, setStatus] = useState<Status>("idle");
+  const [addCount, setAddCount] = useState(0);
   const [chartOpen, setChartOpen] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const { add } = useCart();
@@ -58,6 +59,7 @@ export function ProductView({ product, chart }: { product: Product; chart: Chart
       max: sizeUnits ?? 1,
     });
 
+    setAddCount((n) => n + 1);
     setStatus("added");
     setTimeout(() => setStatus("idle"), 2200);
   }
@@ -84,11 +86,11 @@ export function ProductView({ product, chart }: { product: Product; chart: Chart
                       aria-label={`View ${c.name}`}
                       aria-pressed={i === colorIndex}
                       className={cx(
-                        "relative h-20 w-16 overflow-hidden rounded-inner ring-1 transition-all duration-400",
-                        "ease-[cubic-bezier(0.32,0.72,0,1)]",
+                        "relative h-20 w-16 overflow-hidden rounded-inner ring-1",
+                        "shadow-[var(--sheen-soft)] transition-transform duration-[420ms]",
                         i === colorIndex
-                          ? "ring-[var(--ink)] ring-offset-2 ring-offset-[var(--paper)]"
-                          : "ring-[var(--line)] hover:ring-[var(--line-strong)]",
+                          ? "scale-100 ring-[var(--accent)] ring-offset-2 ring-offset-[var(--paper)] ease-[var(--ease-settle)]"
+                          : "scale-[0.96] ring-[var(--line)] ease-[var(--ease-spring)] hover:ring-[var(--line-strong)]",
                         colorwayTotal(c) === 0 && "opacity-45",
                       )}
                       style={{ background: c.hex }}
@@ -118,10 +120,19 @@ export function ProductView({ product, chart }: { product: Product; chart: Chart
               {product.name}
             </h1>
 
+            {/* Value is carnelian, on both numbers. It is the one message in
+                this panel that is not something you can press. */}
             <div className="mt-3 flex items-baseline gap-3">
-              <p className="tnum text-[20px] text-[var(--ink)]">{price(product.price)}</p>
+              <p
+                className={cx(
+                  "tnum text-[20px]",
+                  onSale ? "text-[var(--highlight)]" : "text-[var(--ink)]",
+                )}
+              >
+                {price(product.price)}
+              </p>
               {onSale && (
-                <p className="tnum text-[15px] text-[var(--ink-3)] line-through">
+                <p className="tnum text-[15px] text-[var(--highlight)] line-through">
                   {price(product.compareAtPrice!)}
                 </p>
               )}
@@ -154,18 +165,27 @@ export function ProductView({ product, chart }: { product: Product; chart: Chart
                       }}
                       aria-label={`${c.name}${out ? ", sold out" : ""}`}
                       aria-pressed={i === colorIndex}
-                      className="flex h-11 w-11 items-center justify-center rounded-full"
+                      className="group/sw relative flex h-11 w-11 items-center justify-center rounded-full"
                     >
                       <span
                         className={cx(
-                          "h-8 w-8 rounded-full ring-1 transition-all duration-300",
-                          "ease-[cubic-bezier(0.32,0.72,0,1)]",
-                          i === colorIndex
-                            ? "ring-[var(--ink)] ring-offset-2 ring-offset-[var(--paper)]"
-                            : "ring-[var(--line-strong)] hover:ring-[var(--ink-3)]",
+                          "h-8 w-8 rounded-full ring-1 ring-[var(--line-strong)]",
+                          "shadow-[var(--sheen-soft)] group-hover/sw:ring-[var(--ink-3)]",
                           out && "opacity-40",
                         )}
                         style={{ background: c.hex }}
+                      />
+                      {/* Selection is a transform, not a fade. A ring that
+                          grows into place reads as a choice landing. */}
+                      <span
+                        aria-hidden
+                        className={cx(
+                          "absolute h-[38px] w-[38px] rounded-full ring-1 ring-[var(--accent)]",
+                          "transition-[transform,opacity] duration-[420ms]",
+                          i === colorIndex
+                            ? "scale-100 opacity-100 ease-[var(--ease-settle)]"
+                            : "scale-[0.72] opacity-0 ease-[var(--ease-spring)]",
+                        )}
                       />
                     </button>
                   );
@@ -203,16 +223,28 @@ export function ProductView({ product, chart }: { product: Product; chart: Chart
                       }}
                       aria-pressed={selected}
                       className={cx(
-                        "relative h-12 rounded-full text-[14px] ring-1 transition-all duration-400",
-                        "ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]",
-                        selected
-                          ? "bg-[var(--ink)] text-[var(--paper)] ring-[var(--ink)]"
-                          : "bg-[var(--surface)] text-[var(--ink)] ring-[var(--line)] hover:ring-[var(--line-strong)]",
-                        out &&
-                          "cursor-not-allowed bg-transparent text-[var(--ink-3)] line-through ring-[var(--line)] hover:ring-[var(--line)]",
+                        "press relative h-12 rounded-full text-[14px] ring-1",
+                        out
+                          ? "cursor-not-allowed bg-transparent text-[var(--ink-3)] line-through ring-[var(--line)] [--rest-shadow:none] [--lift-shadow:none]"
+                          : selected
+                            ? "text-[var(--on-accent)] ring-[var(--accent)] [--rest-shadow:var(--shadow-accent)] [--lift-shadow:var(--shadow-accent-lift)]"
+                            : "bg-[color:var(--surface)] bg-[image:var(--face-quiet)] text-[var(--ink)] ring-[var(--line)] [--rest-shadow:var(--elev-1)] [--lift-shadow:var(--elev-2)] hover:ring-[var(--line-strong)]",
                       )}
                     >
-                      {s}
+                      {/* The fill is a layer that scales up into place rather
+                          than a background colour crossfading, so choosing a
+                          size lands with some weight behind it. */}
+                      <span
+                        aria-hidden
+                        className={cx(
+                          "absolute inset-0 rounded-full bg-[color:var(--accent)] bg-[image:var(--face)]",
+                          "shadow-[var(--sheen-fill)] transition-[transform,opacity] duration-[420ms]",
+                          selected
+                            ? "scale-100 opacity-100 ease-[var(--ease-settle)]"
+                            : "scale-[0.82] opacity-0 ease-[var(--ease-spring)]",
+                        )}
+                      />
+                      <span className="relative">{s}</span>
                     </button>
                   );
                 })}
@@ -239,7 +271,13 @@ export function ProductView({ product, chart }: { product: Product; chart: Chart
                 type="button"
                 onClick={onAdd}
                 disabled={colorUnits === 0 || status === "adding"}
-                className={cx(btn.base, btn.primary, btn.lg, "w-full pr-2")}
+                className={cx(
+                  btn.base,
+                  btn.primary,
+                  btn.lg,
+                  "w-full pr-2",
+                  status === "added" && "confirm-settle",
+                )}
               >
                 {colorUnits === 0
                   ? "Sold out"
@@ -250,7 +288,9 @@ export function ProductView({ product, chart }: { product: Product; chart: Chart
                       : "Add to bag"}
                 <span className={btnIcon}>
                   {status === "added" ? (
-                    <Check size={15} weight="light" />
+                    // Keyed so the mark replays on every add, not only the
+                    // first. The button dips and settles underneath it.
+                    <Check key={addCount} size={15} weight="light" className="confirm-mark" />
                   ) : (
                     <ArrowRight size={15} weight="light" />
                   )}
@@ -258,7 +298,7 @@ export function ProductView({ product, chart }: { product: Product; chart: Chart
               </button>
 
               {error && (
-                <p role="alert" className="mt-2.5 text-[13px] text-[var(--accent)]">
+                <p role="alert" className="mt-2.5 text-[13px] text-[var(--highlight)]">
                   {error}
                 </p>
               )}

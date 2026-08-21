@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { ArrowRight, Check } from "@phosphor-icons/react";
 import { cx } from "@/lib/format";
-import { btn, btnIcon } from "@/lib/ui";
+import { btn, btnIcon, field as fieldBase } from "@/lib/ui";
 
 type Status = "idle" | "sending" | "done" | "error";
 
@@ -80,9 +80,7 @@ export function ContactForm() {
     );
   }
 
-  const field =
-    "h-11 w-full rounded-field bg-[var(--surface)] px-4 text-[14px] text-[var(--ink)] " +
-    "ring-1 transition-shadow duration-300 placeholder:text-[var(--ink-3)]";
+  const field = `${fieldBase} h-11 w-full px-4 text-[14px]`;
 
   return (
     <form onSubmit={onSubmit} noValidate className="space-y-5">
@@ -98,10 +96,10 @@ export function ContactForm() {
             autoComplete="name"
             aria-invalid={Boolean(errors.name)}
             aria-describedby={errors.name ? "c-name-error" : undefined}
-            className={cx(field, "mt-2", errors.name ? "ring-[var(--accent)]" : "ring-[var(--line-strong)]")}
+            className={cx(field, "mt-2", errors.name ? "ring-[var(--highlight)]" : "ring-[var(--line-strong)]")}
           />
           {errors.name && (
-            <p id="c-name-error" className="mt-1.5 text-[12.5px] text-[var(--accent)]">
+            <p id="c-name-error" className="mt-1.5 text-[12.5px] text-[var(--highlight)]">
               {errors.name}
             </p>
           )}
@@ -120,10 +118,10 @@ export function ContactForm() {
             onChange={(e) => set("email", e.target.value)}
             aria-invalid={Boolean(errors.email)}
             aria-describedby={errors.email ? "c-email-error" : undefined}
-            className={cx(field, "mt-2", errors.email ? "ring-[var(--accent)]" : "ring-[var(--line-strong)]")}
+            className={cx(field, "mt-2", errors.email ? "ring-[var(--highlight)]" : "ring-[var(--line-strong)]")}
           />
           {errors.email && (
-            <p id="c-email-error" className="mt-1.5 text-[12.5px] text-[var(--accent)]">
+            <p id="c-email-error" className="mt-1.5 text-[12.5px] text-[var(--highlight)]">
               {errors.email}
             </p>
           )}
@@ -175,20 +173,20 @@ export function ContactForm() {
           aria-invalid={Boolean(errors.message)}
           aria-describedby={errors.message ? "c-message-error" : undefined}
           className={cx(
-            "mt-2 w-full rounded-field bg-[var(--surface)] px-4 py-3 text-[14px] leading-relaxed",
-            "text-[var(--ink)] ring-1 transition-shadow duration-300 placeholder:text-[var(--ink-3)]",
-            errors.message ? "ring-[var(--accent)]" : "ring-[var(--line-strong)]",
+            fieldBase,
+            "mt-2 w-full px-4 py-3 text-[14px] leading-relaxed",
+            errors.message ? "ring-[var(--highlight)]" : "ring-[var(--line-strong)]",
           )}
         />
         {errors.message && (
-          <p id="c-message-error" className="mt-1.5 text-[12.5px] text-[var(--accent)]">
+          <p id="c-message-error" className="mt-1.5 text-[12.5px] text-[var(--highlight)]">
             {errors.message}
           </p>
         )}
       </div>
 
       {status === "error" && (
-        <p role="alert" className="text-[13px] text-[var(--accent)]">
+        <p role="alert" className="text-[13px] text-[var(--highlight)]">
           That did not send. Try again, or reach us on WhatsApp.
         </p>
       )}

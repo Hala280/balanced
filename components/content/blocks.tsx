@@ -83,7 +83,7 @@ export function ContentPage({
                       className={cx(
                         "block whitespace-nowrap rounded-full px-4 py-2 text-[13.5px] transition-colors duration-300 md:whitespace-normal",
                         active
-                          ? "bg-[var(--paper-2)] text-[var(--ink)] ring-1 ring-[var(--line)]"
+                          ? "bg-[var(--paper-2)] text-[var(--ink)] ring-1 ring-[var(--line)] shadow-[var(--sheen-soft)]"
                           : "text-[var(--ink-2)] hover:bg-[var(--paper-2)] hover:text-[var(--ink)]",
                       )}
                     >
@@ -112,7 +112,7 @@ export function ContentPage({
 /** The answer, before the detail. Every help page opens with one. */
 export function ShortVersion({ points }: { points: string[] }) {
   return (
-    <div className="rounded-bezel bg-[var(--paper-2)] p-6 ring-1 ring-[var(--line)] md:p-7">
+    <div className="rounded-bezel bg-[var(--paper-2)] p-6 ring-1 ring-[var(--line)] shadow-[var(--elev-1),var(--sheen-soft)] md:p-7">
       <h2 className="text-[13px] font-medium text-[var(--ink)]">The short version</h2>
       <ul className="mt-3 space-y-2">
         {points.map((p) => (
@@ -165,7 +165,7 @@ export function Steps({ steps }: { steps: { title: string; body: string }[] }) {
       {steps.map((s, i) => (
         <li
           key={s.title}
-          className="rounded-surface bg-[var(--surface)] p-5 ring-1 ring-[var(--line)]"
+          className="rounded-surface bg-[color:var(--surface)] bg-[image:var(--face-quiet)] p-5 ring-1 ring-[var(--line)] shadow-[var(--elev-1)]"
         >
           <span className="tnum text-[12px] text-[var(--ink-3)]">{i + 1}</span>
           <h3 className="mt-1 text-[15px] font-medium text-[var(--ink)]">{s.title}</h3>
